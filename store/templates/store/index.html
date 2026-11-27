@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil | COZY & CO.</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="{% static 'store/index.css' %}">
+</head>
+
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-light  fixed-top">
+        <a class="navbar-brand" href="{% url 'home' %}">COZY & CO.</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about-us">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cart' %}">Panier</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'sales_statistics' %}">Statistics</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="header">
+        <div class="overlay"></div>
+        <div class="container h-100">
+            <div class="row h-100">
+                <div class="col-lg-12 text-center my-auto">
+                    <h1 class="display-3 text-black">COZY & CO.</h1>
+                    <p class="text-black">Handmade with LOVE</p>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 text-center">
+                    <div class="feature-item">
+                        <i class="fas fa-shipping-fast fa-3x mb-3"></i>
+                        <h3>Livraison Rapide</h3>
+                        <p>Recevez vos commandes en un temps record</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 text-center">
+                    <div class="feature-item">
+                        <i class="fas fa-undo-alt fa-3x mb-3"></i>
+                        <h3>Retours Gratuits</h3>
+                        <p>Retours gratuits sous 30 jours</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 text-center">
+                    <div class="feature-item">
+                        <i class="fas fa-headset fa-3x mb-3"></i>
+                        <h3>Support 24/7</h3>
+                        <p>Notre support est disponible à tout moment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+    </section>
+    
+    <section id="about-us" class="about-us py-5 text-white" data-aos="fade-up">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2>About Us</h2>
+                    <p>Chez COZY & CO., nous nous engageons à offrir des produits de haute qualité, modernes et élégants. Notre passion pour la mode et l'innovation nous pousse à vous proposer des sacs qui allient style et fonctionnalité. Nous croyons en l'importance de la durabilité et du design intemporel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#carouselExampleCaptions" data-slide-to="0" class="active"></li>
+                <li data-target="#carouselExampleCaptions" data-slide-to="1"></li>
+                <li data-target="#carouselExampleCaptions" data-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{% static 'store/2.jpg' %}" class="d-block w-100" alt="Produit Vedette 1">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Produit Vedette 1</h5>
+                        <p>Description du produit vedette 1.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'store/5.jpg' %}" class="d-block w-100" alt="Produit Vedette 2">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Produit Vedette 2</h5>
+                        <p>Description du produit vedette 2.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'store/3.jpg' %}" class="d-block w-100" alt="Produit Vedette 3">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Produit Vedette 3</h5>
+                        <p>Description du produit vedette 3.</p>
+                    </div>
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#carouselExampleCaptions" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#carouselExampleCaptions" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+    </section>
+    
+    
+    <section class="products py-5">
+        <div class="container">
+            <div class="row" id="product-list">
+                <div class="col-lg-12 text-center">
+                    <h2>Nos Sacs</h2>
+                </div>
+                {% for bag in bags|slice:":3" %}
+                <div class="col-lg-4 col-md-6 mb-4 product-item">
+                    <div class="card h-100">
+                        <a href="{% url 'bag_detail' bag.id %}"><img class="card-img-top" src="{{ bag.image.url }}" alt="{{ bag.name }}"></a>
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <a href="{% url 'bag_detail' bag.id %}">{{ bag.name }}</a>
+                            </h4>
+                            <h5 class="card-price">{{ bag.price }} MAD</h5>
+                            <p class="card-text">{{ bag.description }}</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">Stock: {{ bag.stock }}</small>
+                            <a href="{% url 'bag_detail' bag.id %}" class="btn btn-details float-right">Acheter</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <button id="load-more" class="btn btn-primary">Afficher plus</button>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    
+    <section class="testimonials py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 data-aos="fade-up">Témoignages</h2>
+                    <p data-aos="fade-up" data-aos-delay="100">Ce que disent nos clients</p>
+                    <div class="row">
+                        <div class="col-lg-4" data-aos="fade-right">
+                            <blockquote class="blockquote">
+                                <p class="mb-0">Le meilleur service que j'ai jamais eu !</p>
+                                <footer class="blockquote-footer">Jean Dupont</footer>
+                            </blockquote>
+                        </div>
+                        <div class="col-lg-4" data-aos="fade-up">
+                            <blockquote class="blockquote">
+                                <p class="mb-0">Les sacs sont magnifiques et de haute qualité.</p>
+                                <footer class="blockquote-footer">Marie Curie</footer>
+                            </blockquote>
+                        </div>
+                        <div class="col-lg-4" data-aos="fade-left">
+                            <blockquote class="blockquote">
+                                <p class="mb-0">Je recommanderai certainement COZY & CO à mes amis.</p>
+                                <footer class="blockquote-footer">Albert Einstein</footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter py-5 text-center" data-aos="fade-up">
+        <div class="container">
+            <h2>Inscrivez-vous à notre newsletter</h2>
+            <p>Restez informé de nos dernières nouveautés et offres spéciales</p>
+            <form action="{% url 'newsletter' %}" method="post" class="form-inline justify-content-center">
+                {% csrf_token %}
+                <div class="form-group mb-2">
+                    <label for="newsletterEmail" class="sr-only">Email</label>
+                    <input type="email" class="form-control" id="newsletterEmail" name="email" placeholder="Votre email" required>
+                </div>
+                <button type="submit" class="btn btn-primary mb-2 ml-2">S'inscrire</button>
+            </form>
+        </div>
+    </section>
+    <hr />
+    <section id="contact" class="contact py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 data-aos="fade-up">Contact</h2>
+                    <p data-aos="fade-up" data-aos-delay="100">Vous pouvez nous joindre par email à contact@cozyandco.com ou par téléphone au +212 123 456 789. Suivez-nous sur les réseaux sociaux pour rester informé des dernières nouveautés et offres spéciales.</p>
+                    <div class="social-icons" data-aos="fade-up" data-aos-delay="200">
+                        <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+                        <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer bg-light pt-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>COZY & CO.</h5>
+                    <p>Chez COZY & CO., nous nous engageons à offrir des produits de haute qualité, modernes et élégants.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about-us">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="{% url 'cart' %}">Panier</a></li>
+                        <li><a href="{% url 'sales_statistics' %}">Statistics</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt"></i> Adresse, Ville, Pays</li>
+                        <li><i class="fas fa-phone"></i> +212 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> contact@cozyandco.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Suivez-nous</h5>
+                    <a href="#" class="btn btn-outline-dark btn-social mx-1"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn btn-outline-dark btn-social mx-1"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn btn-outline-dark btn-social mx-1"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="btn btn-outline-dark btn-social mx-1"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="text-center py-3">
+                <p>&copy; 2024 COZY & CO. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script src="{% static 'store/index.js' %}"></script>
+
+    <script>
+        AOS.init({
+            duration: 2000,
+            once: true
+        });
+
+        // Défilement doux vers les sections
+        $(document).ready(function() {
+            $("a[href^='#']").on('click', function(event) {
+                var target = this.hash;
+                var $target = $(target);
+
+                $('html, body').stop().animate({
+                    'scrollTop': $target.offset().top - $('.navbar').outerHeight()
+                }, 900, 'swing');
+            });
+
+            // Ajouter des animations aux éléments lorsque l'utilisateur fait défiler la page
+            $(window).scroll(function() {
+                $('.feature-item').each(function() {
+                    if ($(this).offset().top < $(window).scrollTop() + $(window).height() - 100) {
+                        $(this).addClass('animated fadeInUp');
+                    }
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+    let loadMoreButton = document.getElementById('load-more');
+    let productList = document.getElementById('product-list');
+    let baseUrl = '{% url "bag_detail" id=0 %}'.replace('/0/', '/');  // Base URL with placeholder for ID
+
+    if (!loadMoreButton || !productList) {
+        console.error('Le bouton "Afficher plus" ou la liste des produits est introuvable.');
+        return;
+    }
+
+    loadMoreButton.addEventListener('click', function() {
+        $.ajax({
+            url: '{% url "more_bags" %}',
+            method: 'GET',
+            success: function(data) {
+                console.log(data);  // Vérifiez le contenu des données retournées
+                data.bags.forEach(bag => {
+                    let cardHTML = `
+                        <div class="col-lg-4 col-md-6 mb-4 product-item">
+                            <div class="card h-100">
+                                <a href="${baseUrl}${bag.id}"><img class="card-img-top" src="${bag.image_url}" alt="${bag.name}"></a>
+                                <div class="card-body">
+                                    <h4 class="card-title">
+                                        <a href="${baseUrl}${bag.id}">${bag.name}</a>
+                                    </h4>
+                                    <h5 class="card-price">${bag.price} MAD</h5>
+                                    <p class="card-text">${bag.description}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <small class="text-muted">Stock: ${bag.stock}</small>
+                                    <a href="${baseUrl}${bag.id}"class="btn btn-details float-right">Acheter</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    productList.insertAdjacentHTML('beforeend', cardHTML);
+                });
+                loadMoreButton.style.display = 'none';  // Optionnel : Désactiver le bouton après avoir chargé plus d'articles
+            },
+            error: function(xhr, status, error) {
+                console.error('Erreur AJAX:', status, error);
+            }
+        });
+    });
+});
+    </script>
+</body>
+</html>

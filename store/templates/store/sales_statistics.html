@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques de Vente | COZY & CO.</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="{% static 'store/index.css' %}">
+    <style>
+        .sales-statistics {
+            padding: 40px 0;
+        }
+        .table thead th {
+            background-color: #f8f9fa;
+            color: #343a40;
+        }
+        .alert-info {
+            background-color: #e9ecef;
+            border-color: #b8b9bf;
+        }
+        .footer {
+            padding: 20px 0;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-fixed-top">
+        <a class="navbar-brand" href="{% url 'home' %}">COZY & CO.</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cart' %}">Panier</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'sales_statistics' %}">Statistics</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="sales-statistics">
+        <div class="container">
+            
+            
+            {% if sales_data %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Tableau des Ventes</h2>
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Produit</th>
+                                    <th>Quantité Totale</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for data in sales_data %}
+                                    <tr>
+                                        <td>{{ data.bag__name }}</td>
+                                        <td>{{ data.total_quantity }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        
+                        {% if best_selling_bag %}
+                            <div class="alert alert-info">
+                                <strong>Produit le plus vendu:</strong> {{ best_selling_bag.bag__name }} avec {{ best_selling_bag.total_quantity }} ventes.
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <h2>Graphique des Ventes</h2>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+            {% else %}
+                <p>Aucune donnée de vente disponible.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2024 COZY & Co. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(ctx, {
+            type: 'bar',  // Changez le type si nécessaire (bar, pie, line, etc.)
+            data: {
+                labels: [{% for data in sales_data %}'{{ data.bag__name }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+                datasets: [{
+                    label: 'Quantité Totale',
+                    data: [{% for data in sales_data %}{{ data.total_quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                    backgroundColor: 'rgba(255,192,203,0.5) ',
+                    borderColor: ' #420042 ',
+                    borderWidth: 0.5
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    },
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

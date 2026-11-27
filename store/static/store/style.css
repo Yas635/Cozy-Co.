@@ -1,0 +1,320 @@
+.navbar {
+    padding: 1rem 2rem;
+    background-color: rgba(255, 255, 255, 0.7); /* Fond légèrement transparent */
+    backdrop-filter: blur(5px); /* Effet de flou léger */
+    border-bottom: 2px solid transparent;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #420042; /* Violet */
+}
+
+.navbar-nav .nav-link {
+    font-size: 1rem;
+    margin-right: 1rem;
+    color: #420042; /* Violet */
+    transition: color 0.2s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+    color: #d885ff; /* Violet plus clair au survol */
+}
+
+.navbar-toggler {
+    border: none;
+}
+
+.navbar-toggler-icon {
+    color: #420042; /* Violet pour l'icône du toggler */
+}
+
+body, html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: #ffffff; 
+}
+
+/* Add this CSS for the zoom effect */
+.img-zoom-container {
+    position: relative;
+    display: inline-block;
+}
+
+.img-zoom {
+    transition: transform .2s; /* Animation */
+}
+
+.img-zoom-container:hover .img-zoom {
+    transform: scale(1.3); /* Zoom effect */
+}
+
+.message-container {
+    margin-top: 10px;
+    display: none;
+}
+
+.message-container.show {
+    display: block;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+}
+
+/* Style pour le bouton de retour */
+.return-button-container {
+    position: fixed;
+    bottom: 20px; /* Ajustez la distance du bas */
+    right: 20px; /* Ajustez la distance de la droite */
+    z-index: 1000; /* Assurez-vous que le bouton est au-dessus des autres éléments */
+}
+
+.return-button-container .btn-secondary {
+    background-color: #6c757d; /* Couleur grise pour le bouton */
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 1.2rem;
+    padding: 0.75rem 1.25rem;
+    transition: background-color 0.3s ease;
+}
+
+.return-button-container .btn-secondary:hover {
+    background-color: #5a6268; /* Couleur grise plus foncée au survol */
+}
+
+.return-button-container .btn-secondary i {
+    margin-right: 5px; /* Espacement entre l'icône et le texte */
+}
+
+/* Style pour la section de détail du sac */
+.bag-detail {
+    background: rgb(255,255,255);
+    background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgb(255, 209, 255)  25%, rgba(255,209,255,1) 50%, rgba(255,255,255,1) 100%);    
+    padding: 60px 0;
+}
+
+.bag-detail img {
+    max-width: 50%;
+    border-radius: 8px; /* Coins arrondis pour l'image */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); /* Ombre douce */
+}
+
+.bag-detail h1 {
+    font-size: 2.5rem;
+    color: #420042; /* Violet pour le titre du sac */
+    margin-bottom: 20px;
+}
+
+.bag-detail h2 {
+    font-size: 1.5rem;
+    color: #e67e22; /* Couleur de l'orange pour le prix */
+    margin-bottom: 20px;
+    text-align: left; /* Aligner le texte à gauche */
+}
+
+.bag-detail p {
+    font-size: 1rem;
+    color: #555; /* Gris foncé pour le texte de description */
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.bag-detail .form-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacement entre les éléments du formulaire */
+}
+
+.bag-detail .form-control {
+    border-radius: 0.25rem;
+    border: 1px solid #ced4da;
+    padding: 0.75rem 1.25rem;
+}
+
+.bag-detail .btn-primary {
+    background-color: #420042;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 1.2rem;
+    padding: 0.75rem 1.25rem;
+    transition: background-color 0.3s ease;
+}
+
+.bag-detail .btn-primary:hover {
+    background-color: #fd6c9e;
+}
+
+
+
+.card {
+    border: none;
+    border-radius: 10px; /* Coins arrondis pour les cartes */
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre douce */
+    transition: box-shadow 0.3s ease;
+}
+
+.card-img-top {
+    border-bottom: 1px solid #ddd; /* Bordure subtile sous l'image */
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-title a {
+    text-decoration: none;
+    color: #420042; /* Couleur du titre */
+    font-size: 1.25rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.card-title a:hover {
+    color: #d885ff; /* Couleur plus claire au survol */
+}
+
+.card-text {
+    font-size: 1rem;
+    color: #555; /* Couleur du texte de description */
+}
+
+.card-price {
+    color: #e67e22;
+}
+
+.card-footer {
+    background-color: #f1f1f1; /* Arrière-plan léger pour le pied de carte */
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid #ddd;
+}
+
+.products {
+    background-color: #ffffff; /* Arrière-plan léger pour mieux faire ressortir les cartes */
+    padding: 60px 0;
+    margin-top: 100px; /* Espace au-dessus de la section */
+    margin-bottom: 300px; 
+}
+
+.products h2 {
+    font-size: 2.5rem;
+    margin-bottom: 7rem;
+    color: #333;
+}
+
+.product-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-item:hover {
+    transform: scale(1.03); /* Zoom léger au survol */
+}
+.btn-details {
+    background-color: #420042; /* Couleur de fond violet */
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    padding: 0.50rem 2rem;
+    color: #ffffff; /* Couleur de texte blanc */
+    transition: background-color 0.3s ease;
+    align-items: right ;
+
+
+}
+
+.btn-details:hover {
+    background-color: #7b7b7b; /* Couleur plus claire au survol */
+    cursor: pointer; /* Change le curseur en pointeur au survol */
+    color: #fff;
+}
+.footer {
+    padding: 2rem 0;
+    
+    background-color: rgb(255,255,255); 
+    color: #000000; /* Texte blanc pour le contraste sur le fond violet */
+    text-align: center;
+}
+
+.footer h5 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #333; /* Couleur rose clair pour les titres */
+}
+
+.footer p, .footer ul, .footer li, .footer a {
+    font-size: 1rem;
+    color: #000000; /* Texte blanc */
+}
+
+.footer a {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #420042; /* Couleur plus claire au survol */
+    text-decoration: underline;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer ul li i {
+    margin-right: 0.5rem;
+    color: #420042 ;/* Couleur rose clair pour les icônes */
+}
+/* Section de la galerie */
+#photo-gallery {
+    background-color: #ffffff; /* Couleur de fond léger */
+    padding: 50px 0;
+}
+
+#photo-gallery h2 {
+    font-size: 2.5rem;
+    color: #420042; /* Violet */
+    margin-bottom: 20px;
+}
+
+#photo-gallery p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.carousel-inner {
+    border-radius: 10px; /* Coins arrondis pour le carrousel */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre douce */
+    overflow: hidden;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: auto; /* Taille fixe pour les images du carrousel */
+    object-fit: cover; /* Assure que l'image couvre toute la zone sans déformation */
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1);
+    
+}
+
+.carousel-indicators li {
+    background-color: #420042; /* Violet pour les indicateurs */
+}
+

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ bag.name }} | COZY & CO.</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+    
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light navbar-fixed-top">
+        <a class="navbar-brand" href="{% url 'home' %}">COZY & CO.</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cart' %}">Panier</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'sales_statistics' %}">Statistics</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="bag-detail py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="img-zoom-container">
+                        <img src="{{ bag.image.url }}" alt="{{ bag.name }}" class="img-fluid img-zoom" id="bagImage">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h1>{{ bag.name }}</h1>
+                    <p>{{ bag.description }}</p>
+                    <h2>{{ bag.price }} MAD</h2>
+                    <form id="addToCartForm" action="{% url 'add_to_cart' bag.id %}" method="post" class="form-inline">
+                        {% csrf_token %}
+                        <div class="form-group mb-2">
+                            <label for="quantity" class="sr-only">Quantité</label>
+                            <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" max="{{ bag.stock }}" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary mb-2 ml-2">Ajouter au panier</button>
+                    </form>
+                    <div class="message-container" id="messageContainer"></div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+    <section id="photo-gallery" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2>Galerie de Photos</h2>
+                    <p>Découvrez nos sacs sous différents angles et dans différentes situations.</p>
+                </div>
+            </div>
+            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                <ol class="carousel-indicators">
+                    {% for i in indicators %}
+                    <li data-target="#carouselExampleIndicators" data-slide-to="{{ i }}" class="{% if forloop.first %}active{% endif %}"></li>
+                    {% endfor %}
+                </ol>
+                <div class="carousel-inner">
+                    {% for image in images %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <img class="d-block w-100" src="{{ image.url }}" alt="Photo de sac">
+                    </div>
+                    {% endfor %}
+                </div>
+                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Précédent</span>
+                </a>
+                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Suivant</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+
+    <section class="products py-5">
+        <div class="container">
+            <div class="row" id="product-list">
+                <div class="col-lg-12 text-center">
+                    <h2>Découvrez nos autres sacs</h2>
+                </div>
+                {% for bag in other_bags|slice:":3" %}
+                <div class="col-lg-4 col-md-6 mb-4 product-item">
+                    <div class="card h-100">
+                        <a href="{% url 'bag_detail' bag.id %}"><img class="card-img-top" src="{{ bag.image.url }}" alt="{{ bag.name }}"></a>
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <a href="{% url 'bag_detail' bag.id %}">{{ bag.name }}</a>
+                            </h4>
+                            <h5 class="card-price">{{ bag.price }} MAD</h5>
+                            <p class="card-text">{{ bag.description }}</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">Stock: {{ bag.stock }}</small>
+                            <a href="{% url 'bag_detail' bag.id %}" class="btn btn-details float-right">Acheter</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+        </div>
+    </section>
+
+    <div class="return-button-container">
+        <button id="back-to-home" class="btn-secondary">Retour à l'accueil</button>
+    </div>
+
+    <footer class="footer text-center">
+        <div class="container text-center">
+            <p>&copy; 2024 COZY & Co. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 2000,
+            once: true
+        });
+
+        document.getElementById('back-to-home').addEventListener('click', function(event) {
+            event.preventDefault(); // Empêche le comportement par défaut du bouton (si nécessaire)
+
+            // Utilisez JavaScript pour naviguer vers la page d'accueil sans recharger la page
+            window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
+        });
+
+        document.getElementById('addToCartForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            var form = event.target;
+            var formData = new FormData(form);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', form.action, true);
+            xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+            xhr.setRequestHeader('X-CSRFToken', formData.get('csrfmiddlewaretoken'));
+
+            xhr.onload = function() {
+                var messageContainer = document.getElementById('messageContainer');
+                var data = {};
+                try { data = JSON.parse(xhr.responseText); } catch (e) {}
+                // Le message vient du serveur : succès ou erreur (stock insuffisant, etc.)
+                messageContainer.textContent = data.message || (xhr.status === 200
+                    ? "Sac ajouté au panier avec succès !"
+                    : "Erreur lors de l'ajout au panier.");
+                messageContainer.classList.add('show');
+                setTimeout(function() {
+                    messageContainer.classList.remove('show');
+                }, 3000);
+            };
+
+            xhr.send(formData);
+        });
+    </script>
+</body>
+
+</html>
